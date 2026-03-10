@@ -1,0 +1,27 @@
+---
+description: Nuxt project conventions and auto-import rules
+alwaysApply: true
+---
+
+# Nuxt Project Conventions
+
+- **Framework**: This is a Nuxt 4 + Vue 3 project. Assume standard Nuxt auto-import behaviour.
+
+- **Vue imports**:
+  - **Do NOT** manually import core Vue composition APIs (`ref`, `reactive`, `computed`, `watch`, `onMounted`, etc.) in Vue/Nuxt files unless there is a specific reason Nuxt cannot auto-import them.
+  - **Do NOT** manually import `defineComponent`, `defineProps`, `defineEmits`, or other macros in SFCs (`.vue`) – rely on Nuxt's macros instead.
+
+- **Nuxt auto-imported utilities**:
+  - Prefer using Nuxt's built-in auto-imports for composables, runtime helpers, and utilities when available.
+
+- **Directory auto-imports (sync with `nuxt.config.ts`)**:
+  - Always check `nuxt.config.ts` for the `imports.dirs` configuration before adding new imports.
+  - In this project, `nuxt.config.ts` currently auto-imports from:
+    - `helpers`
+    - `types`
+  - **Do NOT** add explicit `import` statements for modules or types that live in these auto-imported directories unless there is a clear conflict or namespacing requirement.
+
+- **When adding new auto-imported directories**:
+  - Update `nuxt.config.ts` `imports.dirs` accordingly.
+  - After updating, avoid explicit imports from those new directories as well.
+
